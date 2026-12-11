@@ -10,16 +10,16 @@
     ],
     "require": {
         "php": "^8.2",
-        "illuminate/support": "^12.0",
-        "illuminate/http": "^12.0",
-        "illuminate/cache": "^12.0",
-        "illuminate/view": "^12.0",
-        "illuminate/console": "^12.0",
+        "illuminate/support": "^12.0|^13.0",
+        "illuminate/http": "^12.0|^13.0",
+        "illuminate/cache": "^12.0|^13.0",
+        "illuminate/view": "^12.0|^13.0",
+        "illuminate/console": "^12.0|^13.0",
         "ext-simplexml": "*"
     },
     "require-dev": {
-        "orchestra/testbench": "^10.0",
-        "pestphp/pest": "^3.0"
+        "orchestra/testbench": "^10.0|^11.0",
+        "pestphp/pest": "^3.0|^4.0|^5.0"
     },
     "suggest": {
         "ext-intl": "Prices formatted for the visitor's locale (19,93 $ in Russian); without it they read $19.93 everywhere."

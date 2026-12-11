@@ -233,9 +233,9 @@ it('ignores, and never prints, a token that is not a storefront token', function
 it('falls back to the public feeds when the Storefront API refuses the token', function () {
     Http::fake([
         'storefront.test/*' => Http::response(['code' => 'NotAuthorizedError'], 401),
-        'shop.test/collections/all.json' => Http::response(fixture('feed-collection-all.json')),
+        'shop.test/collections/all.json' => Http::response(feed_fixture('feed-collection-all.json')),
         'shop.test/collections/all/2.json' => Http::response(['products' => []]),
-        'shop.test/.well-known/merchant-center/rss.xml' => Http::response(fixture('feed-merchant-center.xml')),
+        'shop.test/.well-known/merchant-center/rss.xml' => Http::response(feed_fixture('feed-merchant-center.xml')),
     ]);
 
     $fw = fourthwall(['source' => 'auto', 'shop' => 'https://shop.test', 'storefront_token' => 'ptkn_revoked',
@@ -248,9 +248,9 @@ it('refuses a token from another shop, keeps the feeds, and keeps the cart off',
     Http::fake([
         'storefront.test/v1/shop*' => Http::response(['id' => 'sh_2', 'name' => '44100Hz', 'domain' => '44100hz-shop', 'publicDomain' => 'shop.44100.test']),
         'storefront.test/*' => Http::response(['results' => [['id' => 'x', 'slug' => 'beanie', 'name' => 'Beanie', 'access' => ['type' => 'PUBLIC'], 'variants' => []]], 'paging' => ['hasNextPage' => false]]),
-        'shop.test/collections/all.json' => Http::response(fixture('feed-collection-all.json')),
+        'shop.test/collections/all.json' => Http::response(feed_fixture('feed-collection-all.json')),
         'shop.test/collections/all/2.json' => Http::response(['products' => []]),
-        'shop.test/.well-known/merchant-center/rss.xml' => Http::response(fixture('feed-merchant-center.xml')),
+        'shop.test/.well-known/merchant-center/rss.xml' => Http::response(feed_fixture('feed-merchant-center.xml')),
     ]);
 
     $fw = fourthwall(['source' => 'auto', 'shop' => 'https://shop.test/', 'storefront_token' => 'ptkn_other_shop',
