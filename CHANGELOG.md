@@ -2,10 +2,6 @@
 
 ## 0.3.1 — 2026-12-11
 
-- Laravel 13: `illuminate/*` `^12|^13`; tests run on Pest 5 and Testbench 11.
-
-## 0.3.1 — 2026-12-11
-
 - **Laravel 13.** The package accepts Laravel 12 or 13; tests run on Pest 5 and
   Testbench 11. The tests' own `fixture()` helper is now `feed_fixture()`, since
   Pest 5 declares a global `fixture()`.
